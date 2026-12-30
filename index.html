@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engagement Gallery — गुलशन बौद्ध एवं काजल बौद्ध</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%235C0A1E'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23D4AF37' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23F3E5AB'/%3E%3Cg stroke='%23D4AF37' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='50' y1='10' x2='50' y2='90'/%3E%3Cline x1='10' y1='50' x2='90' y2='50'/%3E%3Cline x1='22' y1='22' x2='78' y2='78'/%3E%3Cline x1='78' y1='22' x2='22' y2='78'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg-dark: #1f030a;
+        --maroon: #3b0411;
+        --maroon-deep: #2a020c;
+        --gold: #d4af37;
+        --gold-light: #f3e5ab;
+        --text: #fffdf7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: radial-gradient(
+          circle at top,
+          #4a0819 0%,
+          var(--bg-dark) 72%
+        );
+        color: var(--text);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+
+      /* Sticky Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(42, 2, 12, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+        padding: 12px 16px;
+      }
+      .header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: clamp(16px, 2.5vw, 21px);
+        color: var(--gold-light);
+        letter-spacing: 0.3px;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: rgba(255, 253, 247, 0.78);
+      }
+      .nav-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .tab-btn,
+      .back-link {
+        border: 1px solid var(--gold);
+        background: #5c0a1e;
+        color: var(--gold-light);
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .tab-btn.active {
+        background: linear-gradient(135deg, #d4af37, #f3e5ab);
+        color: #2a020c;
+      }
+      .badge {
+        font-size: 12px;
+        color: var(--gold-light);
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(212, 175, 55, 0.14);
+        border: 1px solid rgba(212, 175, 55, 0.35);
+      }
+
+      /* Main Content */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+
+      /* Photo Grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 10px;
+      }
+      .card {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--maroon-deep);
+        cursor: pointer;
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.25s ease;
+      }
+      .card:hover img {
+        transform: scale(1.04);
+      }
+      .card-num {
+        position: absolute;
+        bottom: 6px;
+        right: 6px;
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.65);
+        color: var(--gold-light);
+      }
+      #sentinel {
+        text-align: center;
+        color: var(--gold-light);
+        padding: 18px 8px;
+        font-size: 13px;
+      }
+
+      /* Videos Grid */
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 14px;
+      }
+      .video-card {
+        background: var(--maroon-deep);
+        border: 1px solid rgba(212, 175, 55, 0.55);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .video-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+      }
+      .video-frame iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .video-meta {
+        padding: 10px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .video-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--gold-light);
+      }
+      .yt-link {
+        font-size: 12px;
+        color: var(--text);
+        text-decoration: none;
+        border: 1px solid rgba(212, 175, 55, 0.5);
+        padding: 4px 8px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+
+      /* Lightbox Viewer */
+      #viewer {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.96);
+        display: none;
+        flex-direction: column;
+        z-index: 99;
+      }
+      #viewer.open {
+        display: flex;
+      }
+      .bar {
+        display: flex;
+        gap: 8px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        background: var(--maroon-deep);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        flex-wrap: wrap;
+      }
+      .bar button,
+      .bar a {
+        background: #5c0a1e;
+        color: var(--gold-light);
+        border: 1px solid var(--gold);
+        padding: 7px 11px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .stage {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+        touch-action: none;
+      }
+      .stage img {
+        max-width: 96vw;
+        max-height: 82vh;
+        transition: transform 0.15s ease;
+        user-select: none;
+      }
+      #loader {
+        position: absolute;
+        color: var(--gold-light);
+        font-size: 13px;
+        background: rgba(0, 0, 0, 0.72);
+        padding: 6px 12px;
+        border-radius: 8px;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--maroon-deep);
+        border-top: 1px solid rgba(212, 175, 55, 0.45);
+        padding: 14px 16px;
+        margin-top: 24px;
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: rgba(255, 253, 247, 0.82);
+      }
+      .footer-inner a {
+        color: var(--gold-light);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <h1>Engagement Gallery — गुलशन &amp; काजल</h1>
+          <p>26 December 2026 • Shaurya Palace, Birdpur, Siddharth Nagar</p>
+        </div>
+        <div class="nav-actions">
+          <button
+            id="tab-photos"
+            type="button"
+            class="tab-btn active"
+            onclick="switchTab('photos')"
+          >
+            📸 Photos
+          </button>
+          <button
+            id="tab-videos"
+            type="button"
+            class="tab-btn"
+            onclick="switchTab('videos')"
+          >
+            🎬 Videos
+          </button>
+          <a class="back-link" href="./index.html">Invitation Card</a>
+          <span id="count" class="badge">Loading...</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Photos Panel -->
+      <section id="panel-photos" class="panel active">
+        <div id="grid" class="grid"></div>
+        <div id="sentinel">नीचे स्क्रॉल करें...</div>
+      </section>
+
+      <!-- Videos Panel -->
+      <section id="panel-videos" class="panel">
+        <div id="video-grid" class="video-grid"></div>
+      </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="viewer" aria-modal="true" role="dialog">
+      <div class="bar">
+        <span id="imgTitle" style="font-size: 13px; color: #f3e5ab"></span>
+        <div
+          style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"
+        >
+          <button type="button" onclick="prevPhoto()">◀ Pervious</button>
+          <button type="button" onclick="nextPhoto()">Next ▶</button>
+          <button type="button" onclick="zoomBy(-0.5)">Zoom −</button>
+          <button type="button" onclick="zoomBy(0.5)">Zoom +</button>
+          <button type="button" onclick="resetZoom()">Reset Zoom</button>
+          <button type="button" onclick="toggleFS()">⛶</button>
+          <a id="dlBtn" target="_blank" rel="noopener">⬇ Download</a>
+          <button type="button" onclick="closeViewer()">✕</button>
+        </div>
+      </div>
+      <div id="stage" class="stage">
+        <span id="loader">Full HD लोड हो रहा है...</span>
+        <img id="stageImg" alt="" />
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <span
+          >© 2026 Gulshan Bauddh &amp; Kajal Bauddh • Read-Only Family
+          Archive</span
+        >
+        <span>
+          <a
+            href="https://drive.google.com/drive/folders/1mBCH8s33pAdQIUsyOFelwMUv0ETFos3H?usp=sharing"
+            target="_blank"
+            rel="noopener"
+            >Google Drive Folder</a
+          >
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // YouTube Unlisted वीडियो यहाँ जोड़ें (या videos.json से लोड करें)
+      const FALLBACK_VIDEOS = [
+        // उदाहरण: { title: "Ring Ceremony Highlights", youtubeId: "VIDEO_ID_HERE" }
+      ];
+
+      let allPhotos = [];
+      let renderedCount = 0;
+      let currentIdx = 0;
+      let scale = 1;
+      let startX = 0;
+      const BATCH_SIZE = 24;
+
+      function switchTab(tab) {
+        const isPhotos = tab === "photos";
+        document
+          .getElementById("tab-photos")
+          .classList.toggle("active", isPhotos);
+        document
+          .getElementById("tab-videos")
+          .classList.toggle("active", !isPhotos);
+        document
+          .getElementById("panel-photos")
+          .classList.toggle("active", isPhotos);
+        document
+          .getElementById("panel-videos")
+          .classList.toggle("active", !isPhotos);
+
+        const countEl = document.getElementById("count");
+        if (isPhotos) {
+          countEl.textContent = `${allPhotos.length} Photos`;
+        } else {
+          const vCount = document.querySelectorAll(".video-card").length;
+          countEl.textContent = `${vCount} Videos`;
+        }
+      }
+
+      // Load Photos Manifest
+      fetch("./photos.json")
+        .then((r) => r.json())
+        .then((data) => {
+          allPhotos = Array.isArray(data) ? data : [];
+          document.getElementById("count").textContent =
+            `${allPhotos.length} Photos`;
+          loadNextBatch();
+          setupInfiniteScroll();
+        })
+        .catch(() => {
+          document.getElementById("sentinel").textContent =
+            "photos.json लोड नहीं हो सका।";
+        });
+
+      function loadNextBatch() {
+        const grid = document.getElementById("grid");
+        const nextSlice = allPhotos.slice(
+          renderedCount,
+          renderedCount + BATCH_SIZE,
+        );
+        nextSlice.forEach((item, offset) => {
+          const index = renderedCount + offset;
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `
+          <img src="${item.thumb}" loading="lazy" alt="${item.filename || "Photo"}">
+          <span class="card-num">#${index + 1}</span>
+        `;
+          div.onclick = () => openViewer(index);
+          grid.appendChild(div);
+        });
+        renderedCount += nextSlice.length;
+        if (renderedCount >= allPhotos.length) {
+          document.getElementById("sentinel").textContent = allPhotos.length
+            ? "सभी फोटो लोड हो चुके हैं"
+            : "";
+        }
+      }
+
+      function setupInfiniteScroll() {
+        const sentinel = document.getElementById("sentinel");
+        if (!sentinel) return;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting && renderedCount < allPhotos.length) {
+              loadNextBatch();
+            }
+          },
+          { rootMargin: "250px" },
+        );
+        observer.observe(sentinel);
+      }
+
+      // Load Videos (optional videos.json, else FALLBACK_VIDEOS)
+      function renderVideos(videos) {
+        const container = document.getElementById("video-grid");
+        if (!videos || !videos.length) {
+          container.innerHTML = `<p style="color:#f3e5ab;">YouTube वीडियो अपलोड होने के बाद उनके IDs <code>videos.json</code> या <code>FALLBACK_VIDEOS</code> में जोड़ दें।</p>`;
+          return;
+        }
+        container.innerHTML = videos
+          .map((v, i) => {
+            const id = (v.youtubeId || "").trim();
+            const title = v.title || `Engagement Video ${i + 1}`;
+            const watchUrl = `https://youtu.be/${id}`;
+            return `
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div class="video-meta">
+              <span class="video-title">${title}</span>
+              <a class="yt-link" href="${watchUrl}" target="_blank" rel="noopener">YouTube ↗</a>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
+      }
+
+      fetch("./videos.json")
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((data) =>
+          renderVideos(Array.isArray(data) ? data : FALLBACK_VIDEOS),
+        )
+        .catch(() => renderVideos(FALLBACK_VIDEOS));
+
+      // Lightbox Controls
+      function openViewer(i) {
+  if (!allPhotos.length) return;
+  currentIdx = (i + allPhotos.length) % allPhotos.length;
+  scale = 1;
+  const item = allPhotos[currentIdx];
+  const fid = (item.drive_id || "").trim();
+
+  const img = document.getElementById("stageImg");
+  const loader = document.getElementById("loader");
+
+  img.style.transform = "scale(1)";
+  img.style.opacity = "0.55";
+  img.src = item.thumb;
+  loader.style.display = "block";
+  loader.textContent = "Full HD लोड हो रहा है...";
+
+  const candidates = fid
+    ? [
+        `https://lh3.googleusercontent.com/d/${fid}=w2048`,
+        `https://drive.google.com/thumbnail?id=${fid}&sz=w2048`,
+        item.full
+      ].filter(Boolean)
+    : [item.full, item.thumb].filter(Boolean);
+
+  let attempt = 0;
+  function tryNext() {
+    if (currentIdx !== i) return;
+    if (attempt >= candidates.length) {
+      loader.textContent = "Drive लिंक से खोलने के लिए Download दबाएँ";
+      return;
+    }
+    const url = candidates[attempt++];
+    const hiRes = new Image();
+    hiRes.referrerPolicy = "no-referrer";
+    hiRes.onload = () => {
+      if (currentIdx !== i) return;
+      img.src = url;
+      img.style.opacity = "1";
+      loader.style.display = "none";
+    };
+    hiRes.onerror = tryNext;
+    hiRes.src = url;
+  }
+  tryNext();
+
+  document.getElementById("imgTitle").textContent = `${currentIdx + 1} / ${allPhotos.length} • ${item.filename || ""}`;
+  document.getElementById("dlBtn").href =
+    item.view || (fid ? `https://drive.google.com/file/d/${fid}/view` : item.full || item.thumb);
+  document.getElementById("viewer").classList.add("open");
+}
+      function prevPhoto() {
+        openViewer(currentIdx - 1);
+      }
+      function nextPhoto() {
+        openViewer(currentIdx + 1);
+      }
+      function closeViewer() {
+        document.getElementById("viewer").classList.remove("open");
+      }
+      function zoomBy(d) {
+        scale = Math.min(4, Math.max(1, scale + d));
+        document.getElementById("stageImg").style.transform = `scale(${scale})`;
+      }
+      function resetZoom() {
+        scale = 1;
+        document.getElementById("stageImg").style.transform = "scale(1)";
+      }
+      function toggleFS() {
+        const el = document.getElementById("viewer");
+        if (!document.fullscreenElement) el.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+
+      const stage = document.getElementById("stage");
+      stage.addEventListener("pointerdown", (e) => {
+        startX = e.clientX;
+      });
+      stage.addEventListener("pointerup", (e) => {
+        if (scale > 1) return;
+        const dx = e.clientX - startX;
+        if (dx < -50) nextPhoto();
+        if (dx > 50) prevPhoto();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("viewer").classList.contains("open"))
+          return;
+        if (e.key === "ArrowRight") nextPhoto();
+        if (e.key === "ArrowLeft") prevPhoto();
+        if (e.key === "Escape") closeViewer();
+      });
+    </script>
+  </body>
+</html>
