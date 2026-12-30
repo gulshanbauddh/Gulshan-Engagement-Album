@@ -284,6 +284,31 @@
         color: var(--gold-light);
         text-decoration: none;
       }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: brightness(1.3) contrast(1.1);
+        transition:
+          transform 0.25s ease,
+          filter 0.25s ease;
+      }
+
+      .card:hover img {
+        transform: scale(1.04);
+        filter: brightness(1.3) contrast(1.1);
+      }
+
+      .stage img {
+        max-width: 96vw;
+        max-height: 82vh;
+        transform-origin: center center;
+        will-change: transform;
+        user-select: none;
+        -webkit-user-drag: none;
+        filter: brightness(1.1) contrast(1.04);
+      }
     </style>
   </head>
   <body>
@@ -310,7 +335,11 @@
           >
             🎬 Videos
           </button>
-          <a class="back-link" href="https://gulshanbauddh.github.io/Digital-Engagement-Invitation-Card/">Invitation Card</a>
+          <a
+            class="back-link"
+            href="https://gulshanbauddh.github.io/Digital-Engagement-Invitation-Card/"
+            >Invitation Card</a
+          >
           <span id="count" class="badge">Loading...</span>
         </div>
       </div>
@@ -548,6 +577,16 @@
             ? `https://drive.google.com/file/d/${fid}/view`
             : item.full || item.thumb);
         document.getElementById("viewer").classList.add("open");
+
+        const originalDownloadUrl = fid
+          ? `https://drive.google.com/uc?export=download&id=${fid}`
+          : item.full || item.thumb;
+        const driveViewUrl = fid
+          ? `https://drive.google.com/file/d/${fid}/view`
+          : item.view || originalDownloadUrl;
+
+        document.getElementById("dlBtn").href = originalDownloadUrl;
+        // और अगर viewer में "Open Original" link है तो उसे driveViewUrl दें
       }
       function prevPhoto() {
         openViewer(currentIdx - 1);
