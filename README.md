@@ -23,7 +23,7 @@ GulshanEngagementAlbum/
 ├── drive_files.csv     # Exported Google Drive metadata (filename,file_id) — local workflow
 ├── merge_drive_ids.py  # Script to merge Google Drive IDs into photos.json — local workflow
 └── README.md           # Documentation and reuse guide
-
+```
 How to Use This Project (For Someone Else / New Event)Follow these steps to reuse this gallery for your own photos and videos:Step 1: Prepare & Upload MediaUpload your original photos to a Google Drive folder and set sharing to Anyone with the link → Viewer.Upload large ceremony videos to YouTube as Unlisted (recommended over hosting multi-GB videos in Git).Step 2: Export Google Drive File IDs (drive_files.csv)Open Google Apps Script and create a new project.Paste the script below, replace YOUR_FOLDER_ID with your Drive folder ID, and run exportFolderCsv():JavaScriptfunction exportFolderCsv() {
   const folder = DriveApp.getFolderById('YOUR_FOLDER_ID');
   const files = folder.getFiles();
