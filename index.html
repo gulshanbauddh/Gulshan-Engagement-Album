@@ -22,16 +22,16 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230b2240'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%2360a5fa' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23e0f2fe'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%235c0d1b'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23facc15' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23fef3c7'/%3E%3C/svg%3E"
     />
     <style>
       :root {
-        --bg-dark: #061326;
-        --panel: #0b2240;
-        --panel-deep: #091a33;
-        --accent: #60a5fa;
-        --accent-light: #e0f2fe;
-        --text: #f8fafc;
+        --bg-dark: #2b070c;
+        --panel: #5c0d1b;
+        --panel-deep: #3d0712;
+        --accent: #facc15;
+        --accent-light: #fef3c7;
+        --text: #fff7ed;
       }
       *,
       *::before,
@@ -45,8 +45,9 @@
         flex-direction: column;
         background: radial-gradient(
           circle at top,
-          #13396b 0%,
-          var(--bg-dark) 72%
+          #991b1b 0%,
+          #450a14 55%,
+          var(--bg-dark) 100%
         );
         color: var(--text);
         font-family:
@@ -309,6 +310,87 @@
       .footer-inner a {
         color: var(--accent-light);
         text-decoration: none;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(61, 7, 18, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(250, 204, 21, 0.55);
+        padding: 12px 16px;
+      }
+
+      .tab-btn,
+      .back-link {
+        border: 1px solid var(--accent);
+        background: var(--panel);
+        color: var(--accent-light);
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, #facc15, #fef08a);
+        color: #2b070c;
+      }
+
+      .badge {
+        font-size: 12px;
+        color: var(--accent-light);
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(250, 204, 21, 0.16);
+        border: 1px solid rgba(250, 204, 21, 0.45);
+      }
+
+      footer {
+        background: var(--panel-deep);
+        border-top: 1px solid rgba(250, 204, 21, 0.45);
+        padding: 14px 16px;
+        margin-top: 24px;
+      }
+      .card {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        border: 1px solid rgba(250, 204, 21, 0.45);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--panel-deep);
+        cursor: pointer;
+      }
+
+      .video-card {
+        background: var(--panel-deep);
+        border: 1px solid rgba(250, 204, 21, 0.5);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .viewer-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        background: var(--panel-deep);
+        border-bottom: 1px solid rgba(250, 204, 21, 0.4);
+      }
+
+      #dlBtn {
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #dc2626;
+        border: 1px solid #facc15;
+        color: #fef9c3;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        flex-shrink: 0;
       }
     </style>
   </head>
@@ -688,7 +770,7 @@
         const target = document.querySelectorAll("#grid .card")[index];
         if (target) {
           target.scrollIntoView({ behavior: "instant", block: "center" });
-          target.style.outline = "2px solid #60a5fa";
+          target.style.outline = "2px solid #facc15";
           setTimeout(() => {
             target.style.outline = "";
           }, 900);
