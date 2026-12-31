@@ -3,7 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Engagement Gallery — गुलशन बौद्ध एवं काजल बौद्ध</title>
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Er. Gulshan Bauddh & Miss. Kajal Bauddh — Engagement Album"
+    />
+    <meta
+      property="og:description"
+      content="Engagement ka album dekhne aur download karne ke liye click karein."
+    />
+    <meta
+      property="og:image"
+      content="https://i.ibb.co/MDPbbmBr/Er-Gulshan-and-Miss-Kajal-300kb.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="900" />
+    <title>Engagement Gallery — Er. Gulshan Bauddh & Miss. Kajal Bauddh</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -301,7 +316,9 @@
     <header>
       <div class="header-inner">
         <div class="brand">
-          <h1>Engagement Gallery — गुलशन &amp; काजल</h1>
+          <h1>
+            Engagement Gallery — Er. Gulshan Bauddh &amp Miss. Kajal Bauddh
+          </h1>
           <p>26 December 2026 • Shaurya Palace, Birdpur, Siddharth Nagar</p>
         </div>
         <div class="nav-actions">
@@ -359,7 +376,7 @@
     <footer>
       <div class="footer-inner">
         <span
-          >© 2026 Gulshan Bauddh &amp; Kajal Bauddh • Read-Only Family
+          >© 2026 Er. Gulshan Bauddh &amp; Miss. Kajal Bauddh • Read-Only Family
           Archive</span
         >
         <span>
@@ -810,37 +827,37 @@
       });
       const dlBtn = document.getElementById("dlBtn");
 
-dlBtn.addEventListener("click", async (e) => {
-  const url = dlBtn.href;
-  const item = allPhotos[currentIdx];
-  const filename = item?.filename || `photo_${currentIdx + 1}.jpg`;
-  if (!url) return;
+      dlBtn.addEventListener("click", async (e) => {
+        const url = dlBtn.href;
+        const item = allPhotos[currentIdx];
+        const filename = item?.filename || `photo_${currentIdx + 1}.jpg`;
+        if (!url) return;
 
-  e.preventDefault();
-  const oldText = dlBtn.textContent;
-  dlBtn.textContent = "⏳...";
+        e.preventDefault();
+        const oldText = dlBtn.textContent;
+        dlBtn.textContent = "⏳...";
 
-  try {
-    const res = await fetch(url, { mode: "cors", credentials: "omit" });
-    if (!res.ok) throw new Error("HTTP");
-    const ct = res.headers.get("content-type") || "";
-    if (ct.includes("text/html")) throw new Error("Drive HTML gate");
+        try {
+          const res = await fetch(url, { mode: "cors", credentials: "omit" });
+          if (!res.ok) throw new Error("HTTP");
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("text/html")) throw new Error("Drive HTML gate");
 
-    const blob = await res.blob();
-    const blobUrl = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = blobUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-  } catch {
-    window.open(url, "_blank", "noopener,noreferrer");
-  } finally {
-    dlBtn.textContent = oldText;
-  }
-});
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        } catch {
+          window.open(url, "_blank", "noopener,noreferrer");
+        } finally {
+          dlBtn.textContent = oldText;
+        }
+      });
     </script>
   </body>
 </html>
